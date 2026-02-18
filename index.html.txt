@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Special Countdown 🌤</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', serif;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #a18cd1);
+    background-size: 400% 400%;
+    animation: bg 12s ease infinite;
+    overflow-x: hidden;
+}
+
+@keyframes bg {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+h1 {
+    margin-top: 50px;
+    font-size: 42px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+#countdown {
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+.card {
+    width: 80%;
+    margin: 50px auto;
+    padding: 35px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(255,255,255,0.4);
+    font-size: 20px;
+    line-height: 32px;
+    animation: fade 1.5s ease-in-out;
+}
+
+button.option {
+    display: block;
+    width: 80%;
+    margin: 10px auto;
+    padding: 10px;
+    border: none;
+    border-radius: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    transition: 0.3s;
+}
+
+button.option:hover {
+    background: rgba(255,255,255,0.45);
+}
+
+#response {
+    margin-top: 20px;
+    font-size: 18px;
+    animation: pop 0.5s ease;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes pop {
+    from {transform: scale(0.9); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+.heart {
+    position: fixed;
+    color: rgba(255,255,255,0.6);
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Counting Down To Feb 25 🎉</h1>
+<div id="countdown"></div>
+
+<div class="card">
+    <div id="dailyMessage"></div>
+</div>
+
+<div class="card">
+    <div id="quizQuestion"></div>
+    <div id="options"></div>
+    <div id="response"></div>
+</div>
+
+<script>
+const now = new Date();
+const currentYear = now.getFullYear();
+
+const startDate = new Date(currentYear, 1, 18);
+const birthday = new Date(currentYear, 1, 25);
+
+if (now > birthday) {
+    birthday.setFullYear(currentYear + 1);
+    startDate.setFullYear(currentYear + 1);
+}
+
+const messages = [
+"Day 1 🌤\nAlright. Your week officially starts now.",
+"Day 2 🌿\nStill surviving? Good. It gets interesting.",
+"Day 3 ✨\nHalfway to your main character moment.",
+"Day 4 🌙\nYou’re being observed today. Don’t panic.",
+"Day 5 ☀\nEnergy check: Are you aware you're kind of impressive?",
+"Day 6 🎯\nAlmost there. Try not to act too cool about it.",
+"Day 7 🎉\nTomorrow’s your day. Prepare yourself."
+];
+
+const quizzes = [
+{
+question: "What’s your hidden superpower?",
+options: [
+{ text: "Being calm under pressure", response: "Ah yes. The quiet storm. You don’t panic — you calculate. Lowkey intimidating 😌" },
+{ text: "Making people laugh randomly", response: "True. You drop one line and suddenly the mood shifts. Dangerous talent." },
+{ text: "Overthinking everything", response: "Listen… that brain of yours never clocks out. But hey, depth is attractive." }
+]
+},
+{
+question: "How would people secretly describe you?",
+options: [
+{ text: "Reliable", response: "Exactly. Not flashy. Just solid. That’s rare these days." },
+{ text: "Mysterious", response: "You don’t reveal everything. And that keeps people curious." },
+{ text: "Soft but acts tough", response: "You pretend to be unbothered… but there’s depth there." }
+]
+},
+{
+question: "What vibe do you give off?",
+options: [
+{ text: "Main character energy", response: "Honestly? Accurate. The world adjusts around you." },
+{ text: "Calm background music", response: "Subtle but essential. You change the atmosphere quietly." },
+{ text: "Plot twist", response: "People underestimate you… then boom." }
+]
+},
+{
+question: "Your 2026 theme should be?",
+options: [
+{ text: "Growth", response: "Leveling up quietly. Dangerous combo." },
+{ text: "Peace", response: "Less stress. More control. You deserve that." },
+{ text: "Winning", response: "Not loud about it. Just results." }
+]
+},
+{
+question: "What’s your underrated trait?",
+options: [
+{ text: "Consistency", response: "You show up. Even when no one notices." },
+{ text: "Emotional intelligence", response: "You read situations better than you admit." },
+{ text: "Patience", response: "You tolerate more than most people could." }
+]
+},
+{
+question: "How do you handle challenges?",
+options: [
+{ text: "Silently", response: "You fight battles nobody sees. Respect." },
+{ text: "Strategically", response: "You don’t react. You respond. Big difference." },
+{ text: "With humor", response: "Turning stress into jokes? Elite coping skill." }
+]
+},
+{
+question: "Final question: Are you ready for Feb 25?",
+options: [
+{ text: "Obviously.", response: "Confidence looks good on you." },
+{ text: "Maybe.", response: "Acting humble now… interesting." },
+{ text: "I was born ready.", response: "Alright main character, relax 😌" }
+]
+}
+];
+
+const diff = Math.floor((now - startDate) / (1000 * 60 * 60 * 24));
+
+if (diff >= 0 && diff < messages.length) {
+document.getElementById("dailyMessage").innerText = messages[diff];
+loadQuiz(diff);
+} else {
+document.getElementById("dailyMessage").innerText =
+"Something interesting is coming soon…";
+}
+
+function loadQuiz(dayIndex) {
+const quiz = quizzes[dayIndex];
+document.getElementById("quizQuestion").innerText = quiz.question;
+const optionsDiv = document.getElementById("options");
+optionsDiv.innerHTML = "";
+document.getElementById("response").innerText = "";
+
+quiz.options.forEach(option => {
+const button = document.createElement("button");
+button.className = "option";
+button.innerText = option.text;
+button.onclick = function() {
+document.getElementById("response").innerText = option.response;
+};
+optionsDiv.appendChild(button);
+});
+}
+
+const timer = setInterval(function() {
+const nowTime = new Date().getTime();
+const distance = birthday.getTime() - nowTime;
+
+const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+document.getElementById("countdown").innerHTML =
+"⏳ " + days + "d " + hours + "h "
++ minutes + "m " + seconds + "s ";
+
+if (distance < 0) {
+clearInterval(timer);
+}
+}, 1000);
+
+function createHeart() {
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML = "❤️";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = Math.random() * 15 + 20 + "px";
+heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+document.body.appendChild(heart);
+setTimeout(() => { heart.remove(); }, 6000);
+}
+setInterval(createHeart, 900);
+</script>
+
+</body>
+</html>
